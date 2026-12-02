@@ -62,3 +62,15 @@ stateDiagram-v2
 | Нэмэлт | Бүх төлөв | refill(n) | n <= 0 | Эх төлөв | `nonPositiveRefillLeavesMachineUnchanged` |
 
 `Tests run: 16, Failures: 0, Errors: 0, Skipped: 0`. Тестүүд хүснэгтийн бүх шилжилтийн сонгосон жишээн дээр очих төлөв, буцаах утга, үлдэгдэл, гаргасан бохины тоог шалгав. Шилжилт тус бүрийн эдгээр шалгалтаар бүх дараалал дахь `hasCoin`-ийн инвариантын талаар дүгнэлт гаргах боломжгүй. [Maven гаралт](results/mvn-test-B.txt)
+
+## C. Хязгаарлагдмал гүнтэй инвариант шалгалт
+
+Checker нь 0, 1, 3 гэсэн гурван эхний нөөцөөс `insertCoin`, `ejectCoin`, `turnCrank`, `refill(2)` үйлдлүүдийн 0–5 урттай бүх дарааллыг шалгасан. Урт бүрийг өсөх дарааллаар шалгасан тул анхны зөрчил хамгийн богино бөгөөд хайлт түүн дээр зогсоогүй.
+
+```text
+Checked sequences: 4095
+Violating sequences: 196
+Shortest counterexample: initial stock=1, sequence=[insertCoin, turnCrank], violated=[I3]
+```
+
+Нэг бохьтой машинд зоос хийгээд бариул эргүүлэхэд машин `SOLD_OUT` болж, `hasCoin` нь `true` хэвээр үлдэнэ. B хэсгийн `readyCrankWithLastGumballSellsOut` тест энэ дарааллыг ашигласан ч `hasCoin`-ийг шалгаагүй тул I3-ын зөрчлийг илрүүлээгүй. [Checker-ийн гаралт](results/checker-bug.txt)
