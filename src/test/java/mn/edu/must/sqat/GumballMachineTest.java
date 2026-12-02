@@ -115,6 +115,14 @@ class GumballMachineTest {
         assertInvalidRefill(new GumballMachine(0), SOLD_OUT, 0, false);
     }
 
+    @Test
+    void dispensingLastGumballClearsCoin() {
+        var machine = new GumballMachine(1);
+        assertTrue(machine.insertCoin());
+        assertTrue(machine.turnCrank());
+        assertFalse(machine.hasCoin(), "Selling the last gumball consumes the coin");
+    }
+
     private static GumballMachine readyMachine(int stock) {
         var machine = new GumballMachine(stock);
         assertTrue(machine.insertCoin());

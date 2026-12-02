@@ -74,3 +74,7 @@ Shortest counterexample: initial stock=1, sequence=[insertCoin, turnCrank], viol
 ```
 
 Нэг бохьтой машинд зоос хийгээд бариул эргүүлэхэд машин `SOLD_OUT` болж, `hasCoin` нь `true` хэвээр үлдэнэ. B хэсгийн `readyCrankWithLastGumballSellsOut` тест энэ дарааллыг ашигласан ч `hasCoin`-ийг шалгаагүй тул I3-ын зөрчлийг илрүүлээгүй. [Checker-ийн гаралт](results/checker-bug.txt)
+
+## D. Регрессийн тест ба засвар
+
+`dispensingLastGumballClearsCoin` тест нь нэг бохьтой машинд `insertCoin → turnCrank` үйлдлүүдийг хийж, `hasCoin` нь `false` болсныг шалгана. Засварын өмнө уг assert `expected: <false> but was: <true>` гэсэн шалтгаанаар уналаа. `Tests run: 17, Failures: 1, Errors: 0, Skipped: 0`. [Регрессийн улаан гаралт](results/mvn-test-regression-red.txt)
