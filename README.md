@@ -39,3 +39,26 @@ stateDiagram-v2
 ```
 
 `refill(n)` нь `n <= 0` үед аль ч төлөвт `false` буцааж, машиныг хэвээр үлдээнэ.
+
+## B. Шилжилтийн тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | JUnit метод |
+| --- | --- | --- | --- | --- | --- |
+| Э1 | — | constructor | n > 0 | IDLE | `positiveStockStartsIdle` |
+| Э2 | — | constructor | n == 0 | SOLD_OUT | `zeroStockStartsSoldOut` |
+| 1 | IDLE | insertCoin | — | READY | `idleAcceptsCoin` |
+| 2 | IDLE | ejectCoin | — | IDLE | `idleIgnoresEject` |
+| 3 | IDLE | turnCrank | — | IDLE | `idleIgnoresCrank` |
+| 4 | IDLE | refill(n) | n > 0 | IDLE | `idleRefillAddsStock` |
+| 5 | READY | insertCoin | — | READY | `readyRejectsExtraCoin` |
+| 6 | READY | ejectCoin | — | IDLE | `readyReturnsCoin` |
+| 7 | READY | turnCrank | gumballs > 1 | IDLE | `readyCrankWithStockLeftReturnsToIdle` |
+| 8 | READY | turnCrank | gumballs == 1 | SOLD_OUT | `readyCrankWithLastGumballSellsOut` |
+| 9 | READY | refill(n) | n > 0 | READY | `readyRefillKeepsReadyState` |
+| 10 | SOLD_OUT | insertCoin | — | SOLD_OUT | `soldOutRejectsCoin` |
+| 11 | SOLD_OUT | ejectCoin | — | SOLD_OUT | `soldOutIgnoresEject` |
+| 12 | SOLD_OUT | turnCrank | — | SOLD_OUT | `soldOutIgnoresCrank` |
+| 13 | SOLD_OUT | refill(n) | n > 0 | IDLE | `soldOutRefillReturnsToIdle` |
+| Нэмэлт | Бүх төлөв | refill(n) | n <= 0 | Эх төлөв | `nonPositiveRefillLeavesMachineUnchanged` |
+
+`Tests run: 16, Failures: 0, Errors: 0, Skipped: 0`. Тестүүд хүснэгтийн бүх шилжилтийн сонгосон жишээн дээр очих төлөв, буцаах утга, үлдэгдэл, гаргасан бохины тоог шалгав. Шилжилт тус бүрийн эдгээр шалгалтаар бүх дараалал дахь `hasCoin`-ийн инвариантын талаар дүгнэлт гаргах боломжгүй. [Maven гаралт](results/mvn-test-B.txt)
